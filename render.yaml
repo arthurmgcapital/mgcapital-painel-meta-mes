@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mgcapital-painel
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Para ativar autenticação de edição, defina um valor abaixo e o mesmo em SYNC_TOKEN no HTML.
+      # - key: EDIT_TOKEN
+      #   value: troque-este-token
+      # Para dados persistentes entre deploys, crie um disco no Render e aponte DATA_FILE para ele:
+      # - key: DATA_FILE
+      #   value: /var/data/painel.json
+    # disk:
+    #   name: dados
+    #   mountPath: /var/data
+    #   sizeGB: 1
