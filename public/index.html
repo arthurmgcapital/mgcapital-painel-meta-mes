@@ -78,6 +78,7 @@ html,body{width:100%;height:100%;background:#080808;font-family:'Oswald',sans-se
     <div class="sync">
       <div class="sdot" id="sdot" style="background:#f5c800"></div>
       <span id="slbl" style="color:#666;font-size:clamp(7px,.8vw,11px);letter-spacing:1px">CARREGANDO</span>
+      <button onclick="reiniciar()" title="Zera Meta, Pago e Faltando das duas equipes (começo do mês)" style="margin-left:14px;background:#161616;color:#f5c800;border:1px solid #f5c800;border-radius:8px;padding:6px 12px;font-size:clamp(8px,.85vw,12px);font-weight:700;letter-spacing:1px;cursor:pointer;font-family:inherit;text-transform:uppercase;white-space:nowrap">↺ Zerar valores</button>
     </div>
   </div>
 
@@ -216,6 +217,17 @@ async function save(){
     const r=await fetch(SYNC_URL,{method:'POST',headers,body:json});
     if(r.ok){setSync('ok');toast('SALVO ✓');}else throw new Error();
   }catch(e){setSync('local');toast('SALVO LOCAL','#f5c800');}
+}
+// Zera Meta, Pago e Faltando das duas equipes (mantém título e mês)
+function reiniciar(){
+  if(!confirm('Zerar TODOS os valores das duas equipes (Meta, Pago e Faltando)?\n\nO título e o mês não serão apagados.')) return;
+  ['f_meta','f_prod','f_falt','a_meta','a_prod','a_falt'].forEach(k=>{
+    const el=document.querySelector('[data-key="'+k+'"]');
+    if(el) el.innerText='R$ 0,00';
+  });
+  recalc();
+  save();
+  toast('VALORES ZERADOS ✓');
 }
 async function load(){
   if(SYNC_URL){
